@@ -1,0 +1,121 @@
+﻿<Window x:Class="FileAnalyzer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Аналізатор текстових файлів" Height="600" Width="800">
+
+    <Window.Resources>
+        <Style TargetType="{x:Type Button}">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style TargetType="{x:Type Label}">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+        <Style TargetType="{x:Type TextBox}">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style TargetType="{x:Type ListBox}">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+
+        <Border DockPanel.Dock="Top" Background="#2C3E50" Padding="10">
+            <StackPanel>
+                <Label Content=" Аналізатор текстових файлів" Foreground="White" FontSize="18" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="5">
+                <Label Content="Директорія:" Width="80"/>
+                <TextBox x:Name="txtDirectory" Width="500"/>
+                <Button x:Name="btnBrowse" Click="BtnBrowse_Click">Обрати папку</Button>
+            </StackPanel>
+
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                <Button x:Name="btnAnalyze" Click="BtnAnalyze_Click" Background="#27AE60" Foreground="White">▶ Почати аналіз</Button>
+                <Button x:Name="btnCancel" Click="BtnCancel_Click" Background="#E74C3C" Foreground="White" IsEnabled="False"> Скасувати</Button>
+                <Button x:Name="btnClear" Click="BtnClear_Click" Background="#3498DB" Foreground="White">Очистити</Button>
+            </StackPanel>
+
+
+            <Border Grid.Row="2" Background="#ECF0F1" Padding="10" Margin="5" CornerRadius="5">
+                <StackPanel>
+                    <Label Content=" ЗАГАЛЬНІ РЕЗУЛЬТАТИ" FontSize="16" HorizontalAlignment="Center"/>
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Background="#3498DB" CornerRadius="5" Padding="10" Margin="5">
+                            <StackPanel>
+                                <TextBlock Text=" Слова" Foreground="White" FontSize="14" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="txtTotalWords" Text="0" Foreground="White" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Background="#2ECC71" CornerRadius="5" Padding="10" Margin="5">
+                            <StackPanel>
+                                <TextBlock Text=" Рядки" Foreground="White" FontSize="14" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="txtTotalLines" Text="0" Foreground="White" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Background="#E74C3C" CornerRadius="5" Padding="10" Margin="5">
+                            <StackPanel>
+                                <TextBlock Text=" Розділові знаки" Foreground="White" FontSize="14" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="txtTotalPunctuation" Text="0" Foreground="White" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TabControl Grid.Row="3" Margin="5">
+                <TabItem Header="Файли та результати">
+                    <ListBox x:Name="lstResults" Margin="5">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#BDC3C7" BorderThickness="0,0,0,1" Padding="5">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding FileName}" Width="300" FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding Words}" Width="100" Foreground="#3498DB"/>
+                                        <TextBlock Text="{Binding Lines}" Width="100" Foreground="#2ECC71"/>
+                                        <TextBlock Text="{Binding Punctuation}" Width="100" Foreground="#E74C3C"/>
+                                        <TextBlock Text="{Binding Status}" Width="150" Foreground="{Binding StatusColor}"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </TabItem>
+
+                <TabItem Header="Лог подій">
+                    <ListBox x:Name="lstLog" Margin="5"/>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DockPanel>
+</Window>
